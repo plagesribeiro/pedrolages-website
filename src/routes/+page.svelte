@@ -69,8 +69,8 @@
       href: '/games',
       labelPt: 'jogar',
       labelEn: 'play',
-      hintPt: 'snake, pong, e mais',
-      hintEn: 'snake, pong, and more',
+      hintPt: 'elo, snake, pong e mais',
+      hintEn: 'elo, snake, pong and more',
       badge: 'NEW'
     },
     {
