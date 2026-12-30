@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tt } from '$lib/i18n';
   import Particles from '$lib/components/Particles.svelte';
-  import { ArrowLeft, Trophy } from '@lucide/svelte';
+  import { ArrowLeft, ArrowUpRight, Trophy, Users } from '@lucide/svelte';
 
   const games = [
     {
@@ -64,13 +64,49 @@
       </h1>
       <p class="mt-3 text-sm text-zinc-400">
         {$tt({
-          pt: '4 joguinhos rápidos, sem cadastro, sem cookies.',
-          en: 'four quick games — no signup, no cookies.'
+          pt: '5 jogos, sem cadastro, sem cookies.',
+          en: 'five games — no signup, no cookies.'
         })}
       </p>
     </header>
 
-    <div class="mt-12 grid gap-4 sm:grid-cols-2">
+    <a
+      href="https://elo.pedrolages.dev"
+      target="_blank"
+      rel="noopener"
+      class="game-card group mt-12 block overflow-hidden rounded-xl border border-[color:var(--color-gb-green)]/40 bg-zinc-950/60 p-6 transition-all hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(155,188,15,0.4)]"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <span class="font-pixel text-4xl text-[color:var(--color-gb-light)] glow-green">∞</span>
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 px-2.5 py-1 font-mono text-[10px] tracking-wide text-zinc-400 uppercase group-hover:border-[color:var(--color-gb-green)]/50 group-hover:text-[color:var(--color-gb-light)]"
+        >
+          <Users class="h-3 w-3" />
+          {$tt({ pt: 'multiplayer · novo', en: 'multiplayer · new' })}
+        </span>
+      </div>
+      <h2 class="mt-6 font-pixel text-sm text-[color:var(--color-gb-light)]">elo</h2>
+      <p class="mt-1 text-sm text-zinc-300 group-hover:text-zinc-100">
+        {$tt({
+          pt: 'uma palavra pra ligar duas. jogo de palavras cooperativo pra jogar com a galera, cada um no seu celular ou todo mundo num só.',
+          en: 'one word to link two. a co-op word game to play with friends, each on their own phone or all on one.'
+        })}
+      </p>
+      <p class="mt-3 font-mono text-[11px] text-zinc-500">
+        {$tt({
+          pt: 'salas em tempo real · cloudflare workers + durable objects + websockets',
+          en: 'real-time rooms · cloudflare workers + durable objects + websockets'
+        })}
+      </p>
+      <p
+        class="mt-4 inline-flex items-center gap-1 font-mono text-xs text-zinc-500 group-hover:text-[color:var(--color-gb-light)]"
+      >
+        {$tt({ pt: 'jogar com a galera', en: 'play with friends' })}
+        <ArrowUpRight class="h-3.5 w-3.5" />
+      </p>
+    </a>
+
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
       {#each games as g, i}
         <a
           href="/games/{g.slug}"
